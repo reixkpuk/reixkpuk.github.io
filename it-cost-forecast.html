@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: IT cost forecast · Kacper Juchner</title>
+<meta name="claude:search" content="A case study page about an IT cost forecasting and reporting tool for an imagined 20,000-employee company. It explains the problem, the reconciliation, IAS 38 capitalization, backtested forecasts, controls, the executive web app and a 14-page Power BI report, with screenshots, tables and links to a live demo and the code. Mint header with key figures, then a long-form write-up with section links.">
+<meta name="description" content="How an IT cost forecast ties two ledgers to the cent, forecasts the year with a measured error band and tells the CFO and CIO how big the gap to budget is and which levers close it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="name" href="index.html">Kacper Juchner</a><div class="scroll"><a href="index.html#flagship">Projects</a><a href="demo/index.html">Live demo</a><a href="https://github.com/reixkpuk/it-cost-forecast">Code</a><a href="index.html#contact">Contact</a></div></div></nav>
+
+<main id="main">
+<header class="band cs-hero"><div class="wrap">
+  <span class="tag">Case study · flagship project</span>
+  <h1 style="max-width:20ch">An IT cost forecast that management can act on</h1>
+  <p class="lead" style="margin-top:18px">I built an IT cost reporting and forecasting tool that takes two general ledgers that disagree, ties them to the cent, forecasts the year with a measured error band, and tells the CFO and CIO how big the gap to budget is, where it comes from and which levers close it.</p>
+  <div class="cta"><a class="btn solid" href="demo/index.html">Open the live demo</a><a class="btn" href="https://github.com/reixkpuk/it-cost-forecast">Code on GitHub</a></div>
+  <div class="kf" id="kf"></div>
+  <p class="note" style="margin:14px 0 0">Imagined company, real methods. Example Inc and every number here are generated data; the rules, controls and accounting follow how IT finance works in an IFRS group. FY2027, forecast of record FC-2026-11.</p>
+</div></header>
+
+<nav class="secnav" aria-label="Sections"><div class="wrap scroll"><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#controls">Controls</a><a href="#management">What management gets</a><a href="#powerbi">Power BI</a><a href="#results">Results</a><a href="#skills-shown">What this shows</a></div></nav>
+
+<section class="band prose"><div class="wrap">
+  <table class="stack" style="max-width:900px">
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Company (imagined)</td><td>Example Inc: about 20,000 employees, 6 legal entities, 6 currencies, reporting in USD under IFRS</td></tr>
+      <tr><td>Scope</td><td>IT cost of about $270M a year: 10 accounts, 36 IT cost centers, RTB, CTB and product portfolios, 7 business units</td></tr>
+      <tr><td>Audience</td><td>CFO, CIO, IT leadership, Finance Manager, FP&amp;A, division finance managers</td></tr>
+      <tr><td>Delivered</td><td>Calculation engine (TypeScript, 91 automated tests), executive web app, 14-page Power BI report, AI-assisted adjustments</td></tr>
+    </tbody>
+  </table>
+  <figure><a class="shot" href="img/m3-summary.webp"><img src="img/m3-summary.webp" width="1600" height="1059" alt="Executive summary: outlook, gap to budget, gap after levers and risks, variance by IT function and the gap-closure bridge"></a><figcaption>Executive summary of the web app: three numbers, three messages, and the bridge that closes the gap.</figcaption></figure>
+</div></section>
+
+<section class="band alt prose" id="problem"><div class="wrap">
+  <h2>The problem: IT cost is large, shared and hard to steer</h2>
+  <div class="grid" style="margin:6px 0 24px">
+    <div class="card"><h3>Two versions of the truth</h3><p>The statutory GL records cost by entity, account and cost center. Management thinks in portfolios: run the business (RTB), change the business (CTB) and products. The two never quite match, so meetings start with "whose number is right?" instead of "what do we do?".</p></div>
+    <div class="card"><h3>A forecast nobody can test</h3><p>A spreadsheet roll-forward gives one number, with no record of how wrong it was last time, and it changes quietly after the fact.</p></div>
+    <div class="card"><h3>Capitalized software hides the trend</h3><p>Under IAS 38, development cost of in-house software is capitalized and amortized later. Years of heavy building flatter EBITDA, and the amortization comes back as cost just when the next investment is being approved.</p></div>
+  </div>
+  <p class="callout">The CFO and CIO need one trusted number, an honest range around it, the reason for every material variance, and the effect of each lever before they pull it.</p>
+</div></section>
+
+<section class="band prose" id="approach"><div class="wrap">
+  <h2>The approach</h2>
+
+  <h3>Reconcile first: the source ledger always wins</h3>
+  <p>The portfolio GL is reconciled to the source GL for every entity, account, cost center and month. Each portfolio absorbs the difference in proportion to its share, and explicit rules handle the edge cases.</p>
+  <table class="stack">
+    <thead><tr><th>Case</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Difference within 5% or $1,000</td><td>Allocated automatically, in proportion</td></tr>
+      <tr><td>Difference above both thresholds</td><td>Parked on "Unallocated" until FP&amp;A approves it</td></tr>
+      <tr><td>Source cost with no portfolio lines</td><td>Split by the last 3 months' shares</td></tr>
+      <tr><td>Portfolio lines with no source cost</td><td>Moved if the source booked them a month earlier or later, otherwise removed and logged</td></tr>
+      <tr><td>Opposite signs, or lines that nearly cancel</td><td>Never allocated automatically; flagged for review</td></tr>
+    </tbody>
+  </table>
+  <p>About 1,150 exceptions over 36 months are logged, including 953 above tolerance that need an FP&amp;A approval and 13 timing differences. Totals always tie, because anything that cannot be allocated safely stays visible.</p>
+
+  <h3>Account for capitalized software properly</h3>
+  <p>Internally generated software follows IAS 38: only development-phase cost is capitalized (payroll and contractors by the share of development hours, plus part of external services); research, SaaS configuration and anything after go-live are expensed. Amortization starts when the asset is available for use, and an IAS 36 impairment is booked when a project's value falls. The asset roll-forward runs to 2029.</p>
+  <p class="callout">The insight for management: in 2026, amortization ($18.9M to November) overtakes new capitalization ($12.7M). The EBITDA benefit of earlier years is now coming back as cost.</p>
+
+  <h3>Forecast each cost with the method that fits it</h3>
+  <table class="stack">
+    <thead><tr><th>Route</th><th>Accounts</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Schedule</td><td>Hardware depreciation, software amortization</td><td>From the asset register, with the planned January hardware refresh</td></tr>
+      <tr><td>Driver</td><td>Payroll, licences, cloud</td><td>IT FTE plan × cost per FTE; seats × price; cloud units × unit price</td></tr>
+      <tr><td>Statistical</td><td>Contractors, SaaS, telecom, maintenance, external services</td><td>Run rate, trend or seasonal pattern, chosen by FP&amp;A</td></tr>
+    </tbody>
+  </table>
+  <p>Forecasts run per entity, account and cost center in local currency, then translate to USD, so FX and volume effects stay separate.</p>
+
+  <h3>Measure the forecast before trusting it</h3>
+  <p>The whole pipeline is re-run at 12 past month-ends (November 2025 to October 2026) and compared with what actually happened. That gives an error rate per account (WAPE 1.3% to 4.8%) and a P10 to P90 range around the total. To make the test honest, the generated 2026 actuals deliberately depart from plan (faster hiring, a larger licence uplift, faster cloud growth), while the budget and the forecast assumptions stay on plan.</p>
+
+  <h3>Lock every version</h3>
+  <p>One forecast version is locked at each monthly close, FC-2026-06 to FC-2026-11. Each sees only the data available at its own close, and a SHA-256 hash of its lines is stored: the build fails if a locked version ever changes. The FY2027 outlook can be traced close by close:</p>
+  <div class="bars" id="cycles" role="img" aria-label="FY2027 outlook by forecast cycle, rising from 327.2 million dollars in June to 335.2 million in November 2026"></div>
+</div></section>
+
+<section class="band alt prose" id="controls"><div class="wrap">
+  <h2>Controls built in, not bolted on</h2>
+  <table class="stack">
+    <thead><tr><th>Control</th><th>What it guarantees</th></tr></thead>
+    <tbody>
+      <tr><td>Control totals</td><td>Allocated cost equals the source GL for every entity and month, to the cent; the build fails otherwise</td></tr>
+      <tr><td>Money in integer cents</td><td>No rounding drift; leftover cents go to the largest line, in local currency and USD</td></tr>
+      <tr><td>Approval gate</td><td>Large differences wait for a dated FP&amp;A approval; a later approval can never change a locked version</td></tr>
+      <tr><td>Locked, hashed versions</td><td>The forecast that management saw cannot be rewritten</td></tr>
+      <tr><td>Segregation of duties</td><td>FP&amp;A builds scenarios and proposes adjustments; only the Finance Manager approves adjustments and signs off commentary</td></tr>
+      <tr><td>Tests that tie</td><td>91 automated tests tie the web pages, the Power BI definitions and the published data to the same numbers; every build is deterministic</td></tr>
+      <tr><td>Independent review</td><td>Each release passed a controls review and a QA review, and both blocked releases until fixed: for example wording that implied capitalization "saves" cost, and a measure that mixed scopes under a filter</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band prose" id="management"><div class="wrap">
+  <h2>What management gets</h2>
+
+  <h3>One page, three numbers</h3>
+  <p>Outlook, gap to budget and the gap left after savings levers and risks, with three key messages written from the figures, the variance by IT function and a bridge that shows how the gap closes. A trust stamp on every page states the close date, the locked version of record and how many entity-months tie.</p>
+  <div class="bars" id="gap" role="img" aria-label="FY2027 gap to budget of 18.5 million dollars, of which levers close 12.0 million and expected risks and opportunities 1.1 million, leaving 5.4 million open"></div>
+
+  <h3>&ldquo;Where does this come from?&rdquo; answered on the spot</h3>
+  <p>Total → IT function → portfolio → account → GL lines, starting from a variance map of IT function by account; every level adds up to its parent. Variances above 5% and $0.25M are material and need commentary: the engine drafts each line from its own figures and the Finance Manager edits and signs it off. For FY2027 three accounts are material: cloud hosting (+$10.4M), contractors (+$5.4M) and external IT services (+$1.0M).</p>
+  <figure><a class="shot" href="img/m3-drill-down.webp"><img src="img/m3-drill-down.webp" loading="lazy" width="1600" height="1059" alt="Drill-down: variance map by IT function and account, with material cells marked"></a><figcaption>Drill-down: the variance map, with material cells marked.</figcaption></figure>
+
+  <h3>IT KPIs grouped by the decision they support</h3>
+  <table class="stack">
+    <thead><tr><th>Decision</th><th>KPI, FY2027</th></tr></thead>
+    <tbody>
+      <tr><td>Set IT charges to business units</td><td>IT cost per employee: $15,623 (+10.0% on FY2026)</td></tr>
+      <tr><td>Hire employees or use contractors</td><td>People cost per IT FTE: $115,209; contractor share of people cost: 26.2%</td></tr>
+      <tr><td>Control cloud and licence spend</td><td>Cloud cost per unit: $40.22 (−2.5%); licence cost per seat per month: $121.25 (+5.9%)</td></tr>
+      <tr><td>Fund new builds</td><td>CTB share, capitalization rate, amortization per dollar capitalized</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Scenarios and levers, with the EBITDA effect</h3>
+  <p>A scenario is the forecast plus named driver changes: hires, salary round, cloud usage, licence price, FX, overlays, go-live dates, capitalization rate. Each driver's effect is measured on its own, so the bridge shows what each decision is worth.</p>
+  <table class="stack">
+    <thead><tr><th>Scenario, FY2027</th><th>EBITDA effect</th></tr></thead>
+    <tbody>
+      <tr><td>Upside: cloud and licences 5% under plan</td><td class="n">+$4.9M</td></tr>
+      <tr><td>Downside: cloud +15%, licences +8%, HR system 3 months late</td><td class="n">−$10.7M</td></tr>
+      <tr><td>Savings levers: contractors −15%, cloud −10%, external services −10%</td><td class="n">+$11.2M (gross cost −$12.0M)</td></tr>
+    </tbody>
+  </table>
+  <p class="callout">A trade-off management needs before accepting a delay: the HR system slipping three months improves 2027 EBITDA by $1.7M, because three more months of development are capitalized; the larger asset then comes back as amortization in the following years.</p>
+  <figure><a class="shot" href="img/m2-scenarios-downside.webp"><img src="img/m2-scenarios-downside.webp" loading="lazy" width="1600" height="922" alt="Scenarios: downside bridge by driver against the base forecast"></a><figcaption>Scenarios: the downside bridge, driver by driver.</figcaption></figure>
+
+  <h3>AI that explains and proposes, with finance in control</h3>
+  <p>The Finance Manager can write guidance in plain language, for example "We hire 4 developers in Poland in Q2 2027". Claude turns it into structured adjustments but never calculates amounts: the app validates each adjustment, the engine computes the effect, and nothing enters the working forecast until the Finance Manager approves it. "Explain this forecast" puts the engine's facts into words, and a control rejects any figure that is not one of the cited facts.</p>
+  <div class="grid">
+    <figure style="margin:0"><a class="shot" href="img/m2-ai-assistant.webp"><img src="img/m2-ai-assistant.webp" loading="lazy" width="1600" height="1111" alt="AI assistant: guidance in plain language, proposed adjustments with their EBITDA effect, approve or reject"></a><figcaption>AI assistant: proposals wait for the Finance Manager's approval.</figcaption></figure>
+    <figure style="margin:0"><a class="shot" href="img/m3-explain.webp"><img src="img/m3-explain.webp" loading="lazy" width="1232" height="544" alt="Explain this forecast: a headline and points, each citing the engine facts it uses"></a><figcaption>Explain this forecast: every figure cites a fact from the engine.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band alt" id="powerbi" aria-labelledby="pbi-h"><div class="wrap">
+  <div class="galbar"><div><h2 id="pbi-h">Power BI for the people who live in it</h2><p style="margin:0">The same model ships as a 14-page report that opens ready-made in Power BI Desktop, with forecast cycle, comparison and year selection on every page, and three division pages for the finance managers below the CFO.</p></div><div class="arrows"><button type="button" id="prev" aria-label="Previous page">←</button><button type="button" id="next" aria-label="Next page">→</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Power BI report pages"></div>
+</div></section>
+
+<section class="band prose" id="results"><div class="wrap">
+  <h2>Results</h2>
+  <div class="grid">
+    <div class="card"><h3>One number, trusted</h3><p>Every entity-month ties to the source GL to the cent, and the web app, the Power BI report and the data files show the same figures.</p></div>
+    <div class="card"><h3>The gap is explained</h3><p>$18.5M over budget, 85% of it from cloud and contractors, and a clear path: levers close $12.0M, leaving $5.4M for a management decision.</p></div>
+    <div class="card"><h3>A forecast with a track record</h3><p>Errors of 1.3% to 4.8% are measured, not claimed, and every past version is locked.</p></div>
+    <div class="card"><h3>Capitalization in plain sight</h3><p>Management sees when amortization overtakes new capitalization, and what a project delay really costs.</p></div>
+    <div class="card"><h3>Decisions are owned</h3><p>FP&amp;A prepares, the Finance Manager approves, the CFO and CIO decide; every step is logged.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="skills-shown"><div class="wrap two">
+  <div>
+    <h2>What this shows</h2>
+    <ul class="ticks">
+      <li><b>Cost control:</b> raw ledger data turned into a reconciled, explainable view of where IT money goes</li>
+      <li><b>Forecasting discipline:</b> methods matched to cost behaviour, backtested, versioned and locked</li>
+      <li><b>IFRS judgment:</b> IAS 38 capitalization and amortization, IAS 36 impairment, and a clear line between budget basis and P&amp;L effect</li>
+      <li><b>Management reporting:</b> pages that answer questions in the order a CFO asks them, with materiality and signed-off commentary</li>
+      <li><b>Controls mindset:</b> totals that must tie, approvals that are dated, versions that cannot change</li>
+      <li><b>Tooling:</b> TypeScript engine with automated tests, React web app, Power BI, and AI kept under finance control</li>
+    </ul>
+  </div>
+  <div class="mintcard">
+    <span class="k">Try it yourself</span>
+    <h3 style="margin:8px 0 12px">Two minutes in the live demo</h3>
+    <p style="margin:0 0 16px">Start on the Summary page and press "Take the 2-minute tour": outlook, gap, commentary, variance map, KPIs, scenarios and the AI assistant. Demo mode needs no account or key.</p>
+    <div class="cta"><a class="btn solid" href="demo/index.html" style="background:#0b0b0b;color:var(--mint);border-color:#0b0b0b">Open the live demo</a><a class="btn" href="https://github.com/reixkpuk/it-cost-forecast#readme" style="border-color:#0b0b0b">Method and data model</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kacper Juchner · <a href="index.html">Back to portfolio</a></span><span>Example Inc and all its figures are imagined. No real company data is used.</span></div></footer>
+
+<script>
+{
+const kf=[["$335.2M","full-year outlook, gross IT cost"],["+$18.5M","gap to budget of $316.7M (+5.8%)"],["$334.9–339.8M","backtested P10–P90 range"],["$5.4M","still open after levers and risks"],["216 / 216","entity-months tie to the cent"]];
+document.getElementById('kf').innerHTML=kf.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');
+
+const bars=(id,rows,max,fmt)=>{document.getElementById(id).innerHTML=rows.map(([l,v,acc])=>`<div class="row"><span>${l}</span><i><b class="${acc?'acc':''}" style="width:${(Math.abs(v)/max*100).toFixed(1)}%"></b></i><span>${fmt(v)}</span></div>`).join('')};
+// FY2027 outlook by locked cycle; bars start at $320M so the change is visible (axis noted in the last label)
+const cyc=[["FC-2026-06 (June)",327.2],["FC-2026-07 (July)",328.4],["FC-2026-08 (August)",328.5],["FC-2026-09 (September)",331.7],["FC-2026-10 (October)",332.7],["FC-2026-11 (November)",335.2,1]];
+bars('cycles',cyc.map(([l,v,a])=>[l,v-320,a]),16,v=>'$'+(v+320).toFixed(1)+'M');
+document.getElementById('cycles').insertAdjacentHTML('beforeend','<p class="note" style="margin:0">Bars start at $320M. Faster hiring and cloud growth reached the actuals close by close.</p>');
+// bridge: each bar starts where the previous one ended
+const br=[["Gap to budget",0,18.5],["Savings levers",6.5,18.5,"−$12.0M"],["Risks and opportunities, expected",5.4,6.5,"−$1.1M"],["Gap still open",0,5.4,"+$5.4M",1]];
+document.getElementById('gap').innerHTML=br.map(([l,a,b,t,acc])=>`<div class="row"><span>${l}</span><i><b class="${acc?'acc':''}" style="left:${(a/18.5*100).toFixed(1)}%;width:${((b-a)/18.5*100).toFixed(1)}%"></b></i><span>${t||'+$18.5M'}</span></div>`).join('');
+
+const pages=[["01-summary","Executive summary"],["02-outlook","Full-year outlook"],["03-cycles","Forecast cycles"],["04-scenarios","Scenarios"],["05-risks","Risks and opportunities"],["06-portfolio","Portfolios: RTB, CTB, products"],["07-actuals","Actuals"],["08-igcs","Capitalized software (IAS 38)"],["09-showback","Showback to business units"],["10-accuracy","Forecast accuracy"],["11-reconciliation","Reconciliation"],["12-month-ytd","Month and year to date"],["13-divisions","Division overview"],["14-monthly","Monthly detail, actual and forecast"]];
+const gal=document.getElementById('gal');
+gal.innerHTML=pages.map(([f,t],i)=>`<figure><a class="shot" href="img/pbi-${f}.webp"><img src="img/pbi-${f}.webp" loading="lazy" width="1600" height="903" alt="Power BI page ${i+1}: ${t}"></a><figcaption><b>${t}</b><span>Page ${i+1} of ${pages.length}</span></figcaption></figure>`).join('');
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+</body>
+</html>
