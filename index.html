@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kacper Juchner · IT finance portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a finance professional who helps management track and control IT costs. The flagship project is an IT cost forecast tool for an imagined company, with a case study, a live demo web app and Power BI report pages; earlier data analysis projects, skills and contact links follow. Black and white design with a mint colour field and a monthly IT cost forecast chart as the hero, like a modern analyst's CV site.">
+<meta name="claude:search" content="A personal portfolio website for a finance professional who helps management track and control IT costs. The flagship project is an IT cost forecast tool for an imagined company, with a case study, a live demo web app and Power BI report pages; earlier data analysis projects, work experience, education and certificates, skills and contact links follow. Black and white design with a mint colour field and a monthly IT cost forecast chart as the hero, like a modern analyst's CV site.">
 <meta name="description" content="Finance professional focused on IT cost: reconciled ledgers, tested forecasts and reports that help a CFO and CIO decide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main"><div class="wrap"><a class="name" href="#main">Kacper Juchner</a><div class="scroll"><a href="#flagship">Flagship project</a><a href="#approach">Approach</a><a href="#earlier">Earlier work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="name" href="#main">Kacper Juchner</a><div class="scroll"><a href="#flagship">Flagship project</a><a href="#approach">Approach</a><a href="#earlier">Earlier work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 
 <main id="main">
 <header class="hero">
@@ -66,6 +66,16 @@
   <div class="grid" id="projects"></div>
 </div></section>
 
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p style="margin-bottom:26px">Over 6 years in finance in Wrocław: from bank reconciliation, through IT cost forecast consolidation, to running the financial reporting products for Group Technology.</p>
+  <div class="xp" id="xp"></div>
+  <div class="two" style="margin-top:40px">
+    <div><h3 style="margin-bottom:14px">Education</h3><ul class="sk"><li><b>Informatics in Business, M.A.</b><br><span class="note">University of Economics in Wrocław, 2020–2023</span></li><li><b>Finance and Accounting, B.A.</b><br><span class="note">University of Economics in Wrocław, 2017–2020</span></li></ul></div>
+    <div><h3 style="margin-bottom:14px">Certificates</h3><ul class="sk" id="certs"></ul></div>
+  </div>
+</div></section>
+
 <section class="band alt" id="skills"><div class="wrap">
   <h2>Skills and tools</h2>
   <div class="skills" id="skillcols"></div>
@@ -75,6 +85,7 @@
   <div>
     <h2>About</h2>
     <p>I work where finance meets IT. IT is one of the largest shared costs in a global company and one of the hardest to steer: the ledger, the portfolio view and the budget each tell a different story. I like turning that into one reconciled view, a forecast with a track record, and a short list of decisions for management.</p>
+    <p>Day to day I own financial Power BI reporting and IT cost forecasting tools for Group Technology at UBS, after leading IT forecast consolidation at Credit Suisse.</p>
     <p>I build my own tools when a spreadsheet stops being enough, and I keep them under finance control: totals that must tie, versions that cannot change, and approvals with a name and a date.</p>
   </div>
   <div class="mintcard">
@@ -126,7 +137,11 @@ const projects=[
 ];
 document.getElementById('projects').innerHTML=projects.map(p=>`<article class="card"><span class="k">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p><div class="tools">${p.tools.map(x=>`<span>${x}</span>`).join('')}</div>${p.r?`<a class="more" href="${G+p.r}">View on GitHub</a>`:`<span class="note">Code available on request</span>`}</article>`).join('');
 
-const skills=[["IT finance",["IT cost allocation and showback","RTB, CTB and product portfolio reporting","Capitalized software: IAS 38, IAS 36","Budget, forecast and variance analysis","Materiality and management commentary"]],["Forecasting and controls",["Driver, schedule and statistical forecasts","Backtesting: WAPE, P10–P90 ranges","Ledger reconciliation and control totals","Locked versions and approval workflow","Scenarios and levers: EBITDA and EBIT"]],["Tools",["Power BI: DAX, Power Query","Excel and OpenSolver","TypeScript, React, automated tests","Python: pandas, scikit-learn, TensorFlow","Claude API in finance workflows"]]];
+const skills=[["IT finance",["IT cost allocation and showback","RTB, CTB and product portfolio reporting","Capitalized software: IAS 38, IAS 36","Budget, forecast and variance analysis","Materiality and management commentary"]],["Forecasting and controls",["Driver, schedule and statistical forecasts","Backtesting: WAPE, P10–P90 ranges","Ledger reconciliation and control totals","Locked versions and approval workflow","Scenarios and levers: EBITDA and EBIT"]],["Tools",["Power BI: dashboards, DAX, data modelling","Excel, Power Query, VBA, Power Automate","SQL, Alteryx Designer, Databricks","Apptio Planning, TBM Studio, SAP","Python, TypeScript, Claude API"]]];
+const xp=[["10/2024 – now","Business Manager","UBS · GTO Financial Systems Management","SME for Group Technology financial Power BI dashboards and data products built on Alteryx and Databricks models: BAU and change delivery, from requirements and user stories to testing and documentation. System administrator of Nabu, the in-house tool for IT cost forecasting and reporting used by CFO and CBO teams. Reconciliation of forecast, actuals, budget, headcount and asset data."],["05/2022 – 10/2024","Financial Data Analyst","Credit Suisse · CTOO Financial Forecast Consolidation","Business application owner of Apptio Planning and TBM Studio for IT cost management. Led the migration of the whole CTOO financial planning, with data sources, transformations, users and methodology, into Nabu. Built changes and automation to meet central finance requirements."],["12/2019 – 05/2022","Cash Allocation and Bank Reconciliation Specialist","Becton Dickinson · AR and AP","Bank statements and payment allocation, bank reconciliation, month-end close and reporting, invoices and journal postings, customer queries."]];
+document.getElementById('xp').innerHTML=xp.map(([d,r,c,t])=>`<article class="xpi"><time>${d}</time><div><h3>${r}</h3><div class="org">${c}</div><p>${t}</p></div></article>`).join('');
+const certs=[["Alteryx: From Core to Advanced","Data Pal, 2025"],["Associate Data Analyst in SQL","DataCamp, 2024"],["Apptio Certified Practitioner: ApptioOne IT Planning","2023"],["Scrum Master Certified (SMC)","2021"],["PRINCE2 Foundation","2020"],["Agile Project Management","2020"],["Pearson LCCI English for Business, Level 3",""]];
+document.getElementById('certs').innerHTML=certs.map(([n,d])=>`<li><b>${n}</b>${d?`<br><span class="note">${d}</span>`:''}</li>`).join('');
 document.getElementById('skillcols').innerHTML=skills.map(([h,a])=>`<div><h3 style="margin-bottom:14px">${h}</h3><ul class="sk">${a.map(n=>`<li>${n}</li>`).join('')}</ul></div>`).join('');
 
 const A=[18.96,19.51,22.27,20.12,20.17,20.77,20.37,20.12,21.07,20.65,21.4,22.23,20.58,21.3,24.1,21.86,22.04,22.68,22.17,21.96,22.97,22.54,23.19,24.09,22.59,23.4,26.47,24.0,24.23,24.91,24.62,24.41,25.77,25.1,25.95],F=[27.15,25.52,26.33,29.73,27.07,27.27,28.05,27.63,27.48,28.71,28.29,29.01,30.09],B=[18.5,19.03,21.64,19.56,19.66,20.24,19.83,19.62,20.54,20.14,20.79,21.55,20.18,20.69,23.55,21.33,21.46,22.09,21.66,21.47,22.41,22.07,22.65,23.5,22.1,22.72,25.75,23.35,23.48,24.2,23.73,23.57,24.64,24.22,24.88,25.71,24.25,24.92,28.25,25.68,25.82,26.55,26.14,25.94,27.03,26.6,27.3,28.18],L=[26.96,25.37,26.19,29.59,27.01,27.32,28.1,27.68,27.51,28.73,28.29,29.01,30.07],H=[27.37,25.76,26.69,30.24,27.49,27.6,28.41,28.0,27.86,29.11,28.68,29.43,30.52];
