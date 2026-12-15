@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: AI cost control · Kacper Juchner</title>
+<meta name="claude:search" content="A case study page about putting AI cost under management control at an imagined 20,000-employee company. It covers AI spend tracking and showback, unit economics, AI agents compared with developers, a savings register that separates real from claimed savings, AI investment cases and IFRS treatment, with screenshots, tables and links to a live demo and the code. Mint header with key figures, then a long-form write-up with section links.">
+<meta name="description" content="How finance finds every AI dollar, charges it to the use case that caused it, compares AI agents with developers, and tells the CFO which AI savings are real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="name" href="index.html">Kacper Juchner</a><div class="scroll"><a href="index.html#ai-cost">Projects</a><a href="ai-demo/index.html">Live demo</a><a href="https://github.com/reixkpuk/ai-cost-control">Code</a><a href="index.html#contact">Contact</a></div></div></nav>
+
+<main id="main">
+<header class="band cs-hero"><div class="wrap">
+  <span class="tag">Case study · AI cost</span>
+  <h1 style="max-width:20ch">Putting AI cost under management control</h1>
+  <p class="lead" style="margin-top:18px">I built a model that finds every AI dollar a company spends, charges it to the use case and business unit that caused it, compares AI agents with the developers whose work they take over, and tells the CFO which AI savings are real and whether the AI investments pay back.</p>
+  <div class="cta"><a class="btn solid" href="ai-demo/index.html">Open the live demo</a><a class="btn" href="https://github.com/reixkpuk/ai-cost-control">Code on GitHub</a></div>
+  <div class="kf" id="kf"></div>
+  <p class="note" style="margin:14px 0 0">Imagined company, real methods. Example Inc, its vendors ("Model vendor A") and every number here are generated data; the rules, controls and accounting follow how finance works in an IFRS group. FY2026, actuals to November.</p>
+</div></header>
+
+<nav class="secnav" aria-label="Sections"><div class="wrap scroll"><a href="#problem">Problem</a><a href="#tracking">Tracking</a><a href="#agents">Agents vs developers</a><a href="#savings">Savings</a><a href="#investments">Investments</a><a href="#ifrs">IFRS</a><a href="#controls">Controls</a><a href="#skills-shown">What this shows</a></div></nav>
+
+<section class="band prose"><div class="wrap">
+  <table class="stack" style="max-width:900px">
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Company (imagined)</td><td>Example Inc: about 20,000 employees, reporting in USD under IFRS</td></tr>
+      <tr><td>Scope</td><td>AI spend of $16.0M in FY2026: model APIs, GPU, seats, platform tools, the AI platform team and shadow AI; 7 use cases, 6 business units, 8 engineering teams</td></tr>
+      <tr><td>Audience</td><td>CFO, CIO, VP Engineering, finance business partners</td></tr>
+      <tr><td>Delivered</td><td>Calculation engine (TypeScript, 8 control checks, 21 automated tests), 7-page web app, 21 documented data tables ready for Power BI</td></tr>
+    </tbody>
+  </table>
+  <figure><a class="shot" href="img/ai-summary.webp"><img src="img/ai-summary.webp" width="1600" height="1060" alt="Summary page: AI spend against budget, net AI benefit, tagging coverage and agents' net output, with the monthly spend trend"></a><figcaption>Summary: spend against budget, net AI benefit, tagging coverage and what the agents deliver.</figcaption></figure>
+</div></section>
+
+<section class="band alt prose" id="problem"><div class="wrap">
+  <h2>The problem: AI cost is everywhere and nowhere</h2>
+  <div class="grid" style="margin:6px 0 24px">
+    <div class="card"><h3>Five doors, no tags</h3><p>Usage invoices from model vendors, GPU on the cloud bill, seat licences in accounts payable, an AI platform team on payroll, and subscriptions on employees' cards. Little of it says which product or team caused it.</p></div>
+    <div class="card"><h3>Agents with no cost centre</h3><p>Coding agents now write a fifth of the pull requests. Nobody tracks them like a workforce, and the developer time spent checking their work is invisible.</p></div>
+    <div class="card"><h3>Savings nobody can bank</h3><p>Headcount went down and AI use went up, so every cut gets called an AI saving. Business cases were approved and never checked again.</p></div>
+  </div>
+  <p class="callout">The CFO needs to know where the AI money goes, what a unit of AI work costs, how much of the saving the AI really made, and whether each investment is still worth it.</p>
+</div></section>
+
+<section class="band prose" id="tracking"><div class="wrap">
+  <h2>Tracking: one taxonomy, every cent to a use case</h2>
+  <table class="stack">
+    <thead><tr><th>Category</th><th>What drives it</th><th>Where finance finds it</th></tr></thead>
+    <tbody>
+      <tr><td>Model API usage</td><td>Tokens × price per million tokens</td><td>Vendor invoices</td></tr>
+      <tr><td>GPU compute</td><td>GPU hours × hourly rate</td><td>Cloud bill</td></tr>
+      <tr><td>AI seat licences</td><td>Seats × price per seat</td><td>SaaS accounts payable</td></tr>
+      <tr><td>AI platform and tools</td><td>Subscriptions plus per-task fees</td><td>SaaS accounts payable, cloud bill</td></tr>
+      <tr><td>AI platform team</td><td>FTE × loaded cost</td><td>Payroll</td></tr>
+      <tr><td>Shadow AI</td><td>Unapproved subscriptions</td><td>Expense claims and cards, found by a monthly scan</td></tr>
+    </tbody>
+  </table>
+  <p>Tagged cost goes to its use case. Untagged cost follows the tagged split of the same vendor and month, the shared platform follows token use, and tools everyone uses follow headcount. Every split works in integer cents, so showback equals spend to the cent in every month. Tagging coverage rose from 74% to 96% as the policy was enforced at the AI gateway and in procurement.</p>
+  <p class="callout">A falling unit price is not a falling bill: the price paid per million tokens halved, from $7.61 to $3.62, while volume grew twenty times. So each use case is measured per unit of work: $1.38 per service conversation against $3.20 at the outsourced contact centre, $0.41 per document against $2.80 by hand.</p>
+  <figure><a class="shot" href="img/ai-spend.webp"><img src="img/ai-spend.webp" loading="lazy" width="1600" height="1060" alt="Spend tracking page: tagging coverage, untagged cost, shadow AI, commitment drawdown and monthly spend by category"></a><figcaption>Spend tracking: monthly spend by category, tagging, shadow AI and the vendor commitment.</figcaption></figure>
+</div></section>
+
+<section class="band alt prose" id="agents"><div class="wrap">
+  <h2>Agents vs developers: track agents like a workforce</h2>
+  <p>Every agent has an identity (its own API key and gateway tag), an owner, an autonomy level and a monthly cost. Output is counted in merged pull requests, not prompts. The developer time spent reviewing and fixing agent work is logged and charged to the agent at the loaded rate.</p>
+  <div class="bars" id="pr" role="img" aria-label="Cost of a merged pull request: agent-written 336 dollars, of which tokens 103, agent platform 20, review 167 and rework 45; developer-written 1,372 dollars"></div>
+  <p>That changes the answer. Tokens are less than a third of an agent pull request; the developer who checks it is most of the rest. Agents are still four times cheaper per merged change, but only if the review time is planned for.</p>
+  <figure><a class="shot" href="img/ai-agents-output.webp"><img src="img/ai-agents-output.webp" loading="lazy" width="1392" height="390" alt="Chart of engineering headcount falling from 800 to 633 FTE while output in FTE stays between about 710 and 810"></a><figcaption>Headcount fell from 800 to 633 FTE; the gap to output is what agents deliver, net of review and rework.</figcaption></figure>
+</div></section>
+
+<section class="band prose" id="savings"><div class="wrap">
+  <h2>Savings: only what finance can bank</h2>
+  <p>Every claimed saving goes into one register, typed (hard, cost avoidance, soft) and staged (identified, validated, banked). Two rules do most of the work:</p>
+  <ul class="ticks">
+    <li><b>Credit agents only with the output they deliver.</b> Headcount cuts saved $22.3M, but output fell by 34 FTE over the same period. Engineering savings are restated to the cost of the same output without agents, less actual labour: $13.7M.</li>
+    <li><b>Never count a saving twice, and never count a soft one.</b> Model routing already sits inside the lower AI bill. The knowledge assistant's $5.3M of "time saved" changed no budget line, so it is reported and never added.</li>
+  </ul>
+  <figure><a class="shot" href="img/ai-savings-bridge.webp"><img src="img/ai-savings-bridge.webp" loading="lazy" width="1392" height="470" alt="Bridge from 22.3 million dollars of engineering headcount savings to a net AI benefit of 0.3 million dollars in FY2026"></a><figcaption>From claimed savings to net AI benefit: +$0.3M in FY2026, +$26.5M forecast for FY2027.</figcaption></figure>
+  <p class="callout">Crediting every headcount cut to AI and counting model routing twice would have shown a FY2026 net benefit of about $9.8M, or $15.2M with the soft savings added. The honest figure is $0.3M: AI pays for itself this year, barely, and the real return comes in 2027.</p>
+</div></section>
+
+<section class="band alt prose" id="investments"><div class="wrap">
+  <h2>Investment cases checked against actuals</h2>
+  <p>Each AI investment is compared with its approved business case on a cash basis: NPV at a 9% cost of capital, IRR, payback and a post-investment review. Token price and adoption scenarios apply only to the years still open.</p>
+  <table class="stack">
+    <thead><tr><th>Case</th><th>NPV approved</th><th>NPV now</th><th>What changed</th></tr></thead>
+    <tbody>
+      <tr><td>Coding agents programme</td><td class="n">$69.6M</td><td class="n">$66.3M</td><td>Benefits arrived slower; tokens cost 85% more than planned because agents loop, retry and read whole code bases</td></tr>
+      <tr><td>Customer service agent</td><td class="n">$3.0M</td><td class="n">$3.2M</td><td>Ahead of plan on contained contacts; shared platform cost higher</td></tr>
+      <tr><td>Document processing</td><td class="n">$7.7M</td><td class="n">$6.8M</td><td>Slower ramp-up in 2025</td></tr>
+    </tbody>
+  </table>
+  <figure><a class="shot" href="img/ai-investments.webp"><img src="img/ai-investments.webp" loading="lazy" width="1600" height="1060" alt="Investment cases page: NPV approved against current view, scenario selectors, and cash flow by year"></a><figcaption>Investment cases: approved against current view, with scenarios.</figcaption></figure>
+</div></section>
+
+<section class="band prose" id="ifrs"><div class="wrap">
+  <h2>IFRS that changes the numbers</h2>
+  <table class="stack">
+    <thead><tr><th>Item</th><th>Treatment</th></tr></thead>
+    <tbody>
+      <tr><td>Agent tokens used on development-phase projects</td><td>Capitalised with the asset, like developer time (IAS 38.66(a))</td></tr>
+      <tr><td>AI seat licences</td><td>Expensed: general tools, not directly attributable to one asset</td></tr>
+      <tr><td>Configuring SaaS AI the company does not control</td><td>Expensed (IFRIC agenda decision, April 2021)</td></tr>
+      <tr><td>Voluntary redundancy of 18 QA roles</td><td>Provision when the offer can no longer be withdrawn (IAS 19.165–166)</td></tr>
+      <tr><td>Take-or-pay shortfall with the model vendor</td><td>Onerous contract provision of $0.45M (IAS 37.66)</td></tr>
+    </tbody>
+  </table>
+  <p class="callout">Replacing developers with agents lowers capitalised cost, so the FY2026 EBITDA saving ($8.7M) is smaller than the cash saving ($12.4M). And model routing saved money but moved traffic away from the committed vendor, creating a shortfall to provide for.</p>
+</div></section>
+
+<section class="band alt prose" id="controls"><div class="wrap">
+  <h2>Controls built in</h2>
+  <table class="stack">
+    <thead><tr><th>Control</th><th>What it guarantees</th></tr></thead>
+    <tbody>
+      <tr><td>8 control checks</td><td>Spend equals source cost, showback equals spend every month, nothing is left on the shared platform, tokens tie between usage and invoices, teams add up, provisions roll forward; the build stops if one fails</td></tr>
+      <tr><td>Money in integer cents</td><td>Every split uses largest-remainder allocation, so parts add up to the cent</td></tr>
+      <tr><td>Figures pinned by tests</td><td>Every number quoted in the write-ups is checked against the engine on each build</td></tr>
+      <tr><td>Independent review</td><td>A controls review blocked the first release because model routing was counted twice; the net benefit fell from $1.2M to $0.3M after the fix</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="skills-shown"><div class="wrap two">
+  <div>
+    <h2>What this shows</h2>
+    <ul class="ticks">
+      <li><b>Cost transparency:</b> a taxonomy, tagging and showback that make a new cost type visible and owned</li>
+      <li><b>Unit economics:</b> cost per unit of work, fully allocated, against the alternative</li>
+      <li><b>Workforce thinking:</b> agents tracked like people, with owners, output and the human cost of checking them</li>
+      <li><b>Savings discipline:</b> hard, avoidance and soft kept apart; savings credited only where the evidence is</li>
+      <li><b>Investment appraisal:</b> NPV, IRR, payback and post-investment review</li>
+      <li><b>IFRS judgment:</b> IAS 38, IAS 19 and IAS 37 where AI changes the numbers</li>
+    </ul>
+  </div>
+  <div class="mintcard">
+    <span class="k">Try it yourself</span>
+    <h3 style="margin:8px 0 12px">Seven pages, two minutes</h3>
+    <p style="margin:0 0 16px">Start on Summary, then open Agents vs developers and Savings: the pull request cost build-up and the bridge from claimed to real savings tell most of the story.</p>
+    <div class="cta"><a class="btn solid" href="ai-demo/index.html" style="background:#0b0b0b;color:var(--mint);border-color:#0b0b0b">Open the live demo</a><a class="btn" href="https://github.com/reixkpuk/ai-cost-control#readme" style="border-color:#0b0b0b">Method and data model</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kacper Juchner · <a href="index.html">Back to portfolio</a></span><span>Example Inc, its vendors and all figures are imagined. No real company data is used.</span></div></footer>
+
+<script>
+{
+const kf=[["$16.0M","AI spend FY2026, $0.7M over budget"],["96%","of AI spend tagged to a use case"],["$336","agent pull request, fully loaded, against $1,372"],["$13.7M","of $22.3M headcount savings explained by agents"],["+$0.3M","net AI benefit FY2026; FY2027 +$26.5M"]];
+document.getElementById('kf').innerHTML=kf.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');
+const pr=[["Agent: tokens",103],["Agent: platform",20],["Agent: review",167],["Agent: rework",45],["Agent-written, total",336,1],["Developer-written",1372]];
+document.getElementById('pr').innerHTML=pr.map(([l,v,a])=>`<div class="row"><span>${l}</span><i><b class="${a?'acc':''}" style="width:${(v/1372*100).toFixed(1)}%"></b></i><span>$${v.toLocaleString('en-US')}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
