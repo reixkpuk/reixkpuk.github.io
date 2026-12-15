@@ -8,3 +8,5 @@ Portfolio site of Kacper Juchner (IT finance). Static HTML, no build step.
 - `img/` screenshots (WebP) from the web app and the Power BI report
 
 All company data shown is imagined (Example Inc). No real company data is used.
+
+When replacing `demo/` with a new build, keep the "Back to portfolio" bar (`#pf-back`) in `demo/index.html`.
