@@ -128,6 +128,11 @@
   <p class="callout">Replacing developers with agents lowers capitalised cost, so the FY2026 EBITDA saving ($8.7M) is smaller than the cash saving ($12.4M). And model routing saved money but moved traffic away from the committed vendor, creating a shortfall to provide for.</p>
 </div></section>
 
+<section class="band alt" id="powerbi" aria-labelledby="pbi-h" hidden><div class="wrap">
+  <div class="galbar"><div><h2 id="pbi-h">The same numbers in Power BI</h2><p style="margin:0">A 9-page report on the same data tables opens ready-made in Power BI Desktop, with year and month selection synced across pages. Its check figures are recomputed from the data by tests, so the report and the web app cannot drift apart.</p></div><div class="arrows"><button type="button" id="prev" aria-label="Previous page">←</button><button type="button" id="next" aria-label="Next page">→</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Power BI report pages"></div>
+</div></section>
+
 <section class="band alt prose" id="controls"><div class="wrap">
   <h2>Controls built in</h2>
   <table class="stack">
@@ -170,6 +175,19 @@ const kf=[["$16.0M","AI spend FY2026, $0.7M over budget"],["96%","of AI spend ta
 document.getElementById('kf').innerHTML=kf.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');
 const pr=[["Agent: tokens",103],["Agent: platform",20],["Agent: review",167],["Agent: rework",45],["Agent-written, total",336,1],["Developer-written",1372]];
 document.getElementById('pr').innerHTML=pr.map(([l,v,a])=>`<div class="row"><span>${l}</span><i><b class="${a?'acc':''}" style="width:${(v/1372*100).toFixed(1)}%"></b></i><span>$${v.toLocaleString('en-US')}</span></div>`).join('');
+// Power BI gallery: shown only once the page screenshots are in img/ (ai-pbi-NN-name.webp)
+const pages=[["01-summary","Executive summary"],["02-spend","Spend and budget"],["03-showback","Showback"],["04-units","Unit economics"],["05-agents","Agents vs developers"],["06-savings","Savings"],["07-net-benefit","Net AI benefit"],["08-investments","Investment cases"],["09-ifrs","IFRS and controls"]];
+const sec=document.getElementById('powerbi'),gal=document.getElementById('gal');
+gal.innerHTML=pages.map(([f,t],i)=>`<figure><a class="shot" href="img/ai-pbi-${f}.webp"><img src="img/ai-pbi-${f}.webp" width="1600" height="900" alt="Power BI page ${i+1}: ${t}"></a><figcaption><b>${t}</b><span>Page ${i+1} of ${pages.length}</span></figcaption></figure>`).join('');
+let left=pages.length,shown=0;
+const done=()=>{if(--left)return;if(!shown){sec.remove();return}
+  for(const f of gal.querySelectorAll('figure'))f.querySelector('span').textContent=`Page ${[...gal.children].indexOf(f)+1} of ${shown}`;
+  sec.hidden=false;document.querySelector('.secnav a[href="#controls"]').insertAdjacentHTML('beforebegin','<a href="#powerbi">Power BI</a>');document.getElementById('controls').classList.remove('alt');document.getElementById('skills-shown').classList.add('alt')};
+for(const img of gal.querySelectorAll('img')){const ok=()=>{shown++;done()},bad=()=>{img.closest('figure').remove();done()};
+  if(img.complete&&img.naturalWidth)ok();else if(img.complete)bad();else{img.addEventListener('load',ok,{once:true});img.addEventListener('error',bad,{once:true})}}
+const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 }
 </script>
 <script>for(const n of document.querySelectorAll("nav.top .scroll")){const u=()=>n.classList.toggle("end",n.scrollLeft+n.clientWidth>=n.scrollWidth-4);n.addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()}</script>
