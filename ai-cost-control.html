@@ -46,7 +46,7 @@
       <tr><td>Company (imagined)</td><td>Example Inc: about 20,000 employees, reporting in USD under IFRS</td></tr>
       <tr><td>Scope</td><td>AI spend of $16.0M in FY2026: model APIs, GPU, seats, platform tools, the AI platform team and shadow AI; 7 use cases, 6 business units, 8 engineering teams</td></tr>
       <tr><td>Audience</td><td>CFO, CIO, VP Engineering, finance business partners</td></tr>
-      <tr><td>Delivered</td><td>Calculation engine (TypeScript, 8 control checks, 36 automated tests), 7-page web app, 23 documented data tables and a 9-page Power BI report whose figures are tested against the engine</td></tr>
+      <tr><td>Delivered</td><td>Calculation engine (TypeScript, 8 control checks, 42 automated tests), 7-page web app, 23 documented data tables and a 9-page Power BI report whose figures are tested against the engine</td></tr>
     </tbody>
   </table>
   <figure><a class="shot" href="img/ai-summary.webp"><img src="img/ai-summary.webp" width="1600" height="1060" alt="Summary page: AI spend against budget, net AI benefit, tagging coverage and agents' net output, with the monthly spend trend"></a><figcaption>Summary: spend against budget, net AI benefit, tagging coverage and what the agents deliver.</figcaption></figure>
@@ -141,6 +141,7 @@
       <tr><td>8 control checks</td><td>Spend equals source cost, showback equals spend every month, nothing is left on the shared platform, tokens tie between usage and invoices, teams add up, provisions roll forward; the build stops if one fails</td></tr>
       <tr><td>Money in integer cents</td><td>Every split uses largest-remainder allocation, so parts add up to the cent</td></tr>
       <tr><td>Figures pinned by tests</td><td>Every number quoted in the write-ups is checked against the engine on each build</td></tr>
+      <tr><td>Explanations checked</td><td>"Explain this result" puts the year into plain English; an explanation with a number the engine did not supply is rejected</td></tr>
       <tr><td>Independent review</td><td>A controls review blocked the first release because model routing was counted twice; the net benefit fell from $1.2M to $0.3M after the fix</td></tr>
     </tbody>
   </table>
@@ -161,7 +162,7 @@
   <div class="mintcard">
     <span class="k">Try it yourself</span>
     <h3 style="margin:8px 0 12px">Seven pages, two minutes</h3>
-    <p style="margin:0 0 16px">Start on Summary, then open Agents vs developers and Savings: the pull request cost build-up and the bridge from claimed to real savings tell most of the story.</p>
+    <p style="margin:0 0 16px">Start on Summary and press "Explain this result", then open Agents vs developers and Savings: the pull request cost build-up and the bridge from claimed to real savings tell most of the story.</p>
     <div class="cta"><a class="btn solid" href="ai-demo/index.html" style="background:#0b0b0b;color:var(--mint);border-color:#0b0b0b">Open the live demo</a><a class="btn" href="https://github.com/reixkpuk/ai-cost-control#readme" style="border-color:#0b0b0b">Method and data model</a></div>
   </div>
 </div></section>
