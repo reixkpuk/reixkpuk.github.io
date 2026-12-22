@@ -6,6 +6,17 @@
 <title>Case study: AI cost control · Kacper Juchner</title>
 <meta name="claude:search" content="A case study page about putting AI cost under management control at an imagined 20,000-employee company. It covers AI spend tracking and showback, unit economics, AI agents compared with developers, a savings register that separates real from claimed savings, AI investment cases and IFRS treatment, with screenshots, tables and links to a live demo and the code. Mint header with key figures, then a long-form write-up with section links.">
 <meta name="description" content="How finance finds every AI dollar, charges it to the use case that caused it, compares AI agents with developers, and tells the CFO which AI savings are real.">
+<link rel="canonical" href="https://reixkpuk.github.io/ai-cost-control.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kacper Juchner · IT finance">
+<meta property="og:title" content="Case study: AI cost control · Kacper Juchner">
+<meta property="og:description" content="How finance finds every AI dollar, charges it to the use case that caused it, compares AI agents with developers, and tells the CFO which AI savings are real.">
+<meta property="og:url" content="https://reixkpuk.github.io/ai-cost-control.html">
+<meta property="og:image" content="https://reixkpuk.github.io/img/og-ai-cost-control.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -161,5 +172,6 @@ const pr=[["Agent: tokens",103],["Agent: platform",20],["Agent: review",167],["A
 document.getElementById('pr').innerHTML=pr.map(([l,v,a])=>`<div class="row"><span>${l}</span><i><b class="${a?'acc':''}" style="width:${(v/1372*100).toFixed(1)}%"></b></i><span>$${v.toLocaleString('en-US')}</span></div>`).join('');
 }
 </script>
+<script>for(const n of document.querySelectorAll("nav.top .scroll")){const u=()=>n.classList.toggle("end",n.scrollLeft+n.clientWidth>=n.scrollWidth-4);n.addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()}</script>
 </body>
 </html>

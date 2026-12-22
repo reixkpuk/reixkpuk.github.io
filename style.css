@@ -29,6 +29,7 @@ nav.top .scroll a:hover{background:var(--panel)}
 .role{font-weight:600;font-size:17px;color:var(--mute)}
 .lead{font-size:18px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.now{margin:6px 0 0;font-size:15px;color:var(--mute);max-width:52ch}.now strong{color:var(--ink);font-weight:600}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:hover{background:var(--panel)}.btn.solid:hover{background:var(--ink);opacity:.88}
@@ -115,7 +116,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .bars .row i b.acc{background:var(--accent)}
 .bars .row span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .callout{border-left:4px solid var(--accent);padding:6px 0 6px 18px;margin:20px 0;font-size:17px;max-width:70ch}
-@media(max-width:860px){.hero,.flag,.two{grid-template-columns:minmax(0,1fr)}nav.top .scroll{width:100%;margin-inline:-12px}}
+@media(max-width:860px){.hero,.flag,.two{grid-template-columns:minmax(0,1fr)}nav.top .scroll{width:100%;margin-inline:-12px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}nav.top .scroll.end{-webkit-mask-image:none;mask-image:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bars .row{grid-template-columns:minmax(0,1fr) 5.5em}.bars .row i{grid-column:1/-1;grid-row:2}}
 
 .xpi{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding-block:22px;border-top:1px solid var(--line)}.xpi time{color:var(--mute);font-size:15px;padding-top:3px}.xpi h3{margin-bottom:4px}.xpi .org{font-weight:600;margin-bottom:8px}.xpi p{margin:0}

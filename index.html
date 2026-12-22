@@ -6,10 +6,22 @@
 <title>Kacper Juchner · IT finance portfolio</title>
 <meta name="claude:search" content="A personal portfolio website for a finance professional who helps management track and control IT costs. The flagship project is an IT cost forecast tool for an imagined company, with a case study, a live demo web app and Power BI report pages, followed by an AI cost control project (AI spend tracking, agents vs developers, savings); earlier data analysis projects, work experience, education and certificates, skills and contact links follow. Black and white design with a mint colour field and a monthly IT cost forecast chart as the hero, like a modern analyst's CV site.">
 <meta name="description" content="Finance professional focused on IT cost: reconciled ledgers, tested forecasts and reports that help a CFO and CIO decide.">
+<link rel="canonical" href="https://reixkpuk.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kacper Juchner · IT finance">
+<meta property="og:title" content="Kacper Juchner · IT finance portfolio">
+<meta property="og:description" content="Finance professional focused on IT cost: reconciled ledgers, tested forecasts and reports that help a CFO and CIO decide.">
+<meta property="og:url" content="https://reixkpuk.github.io/">
+<meta property="og:image" content="https://reixkpuk.github.io/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kacper Juchner","url":"https://reixkpuk.github.io/","jobTitle":"Business Manager","worksFor":{"@type":"Organization","name":"UBS"},"address":{"@type":"PostalAddress","addressLocality":"Wrocław","addressCountry":"PL"},"knowsAbout":["IT cost management","FP&A","IT cost forecasting","IFRS","Power BI"],"sameAs":["https://www.linkedin.com/in/kacper-juchner/","https://github.com/reixkpuk"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +34,7 @@
     <h1>I help management see, explain and control IT cost.</h1>
     <p class="lead">One trusted number, an honest range around it, the reason behind every material variance, and the effect of each lever before anyone pulls it. My flagship project shows the whole cycle for a 20,000-employee group, from ledger to board page.</p>
     <div class="cta"><a class="btn solid" href="it-cost-forecast.html">Read the case study</a><a class="btn" href="demo/index.html">Open the live demo</a></div>
+    <p class="now"><strong>Kacper Juchner</strong> · Business Manager for Group Technology finance at UBS, previously IT forecast consolidation at Credit Suisse · Wrocław · <a href="#contact">Get in touch</a></p>
   </div>
   <div class="field">
     <div class="k">FY2027 IT cost outlook $335.2M against a $316.7M budget</div>
@@ -85,7 +98,7 @@
 
 <section class="band" id="experience"><div class="wrap">
   <h2>Experience</h2>
-  <p style="margin-bottom:26px">Over 6 years in finance in Wrocław: from bank reconciliation, through IT cost forecast consolidation, to running the financial reporting products for Group Technology.</p>
+  <p style="margin-bottom:26px">Seven years in finance in Wrocław: from bank reconciliation, through IT cost forecast consolidation, to running the financial reporting products for Group Technology.</p>
   <div class="xp" id="xp"></div>
   <div class="two" style="margin-top:40px">
     <div><h3 style="margin-bottom:14px">Education</h3><ul class="sk"><li><b>Informatics in Business, M.A.</b><br><span class="note">University of Economics in Wrocław, 2020–2023</span></li><li><b>Finance and Accounting, B.A.</b><br><span class="note">University of Economics in Wrocław, 2017–2020</span></li></ul></div>
@@ -186,5 +199,6 @@ function draw(){
 const ro=new ResizeObserver(draw);ro.observe(svg);
 }
 </script>
+<script>for(const n of document.querySelectorAll("nav.top .scroll")){const u=()=>n.classList.toggle("end",n.scrollLeft+n.clientWidth>=n.scrollWidth-4);n.addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()}</script>
 </body>
 </html>
